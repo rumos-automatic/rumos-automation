@@ -1,0 +1,324 @@
+================================================================================
+Google Business Profile 商品/サービス登録情報
+ルーモス - 生成AIで自由を創る
+================================================================================
+
+【サービス1】
+========================================
+商品/サービス名: AIツール開発 - ライトプラン
+カテゴリ: ソフトウェア開発
+商品価格（JPY）: 50000
+商品の説明: ChatGPT、Claude、Geminiなどの最新AI技術を活用したシンプルな自動化ツールを開発します。繰り返し作業の自動化に最適です。開発期間1〜2週間、基本サポート（1ヶ月）付き。自動レポート生成ツール、カスタマーサポートBot、コンテンツ生成アシスタント、データ分析ダッシュボードなどの開発実績があります。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: modern_tech_illustration
+mood: professional_innovative
+color_scheme:
+  - blue_gradient
+  - purple_accent
+  - dark_background
+elements:
+  - floating_code_snippets
+  - ai_neural_network_visualization
+  - glowing_computer_screen
+  - abstract_digital_patterns
+  - light_particles_effect
+description: "A modern technology illustration showing AI development concept with floating code snippets, neural network visualization, and glowing digital elements on a dark background with blue to purple gradient accents"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス2】
+========================================
+商品/サービス名: AIツール開発 - スタンダードプラン
+カテゴリ: ソフトウェア開発
+商品価格（JPY）: 150000
+商品の説明: 複数機能を持つ高度なAIツールを開発します。業務フロー全体の効率化を実現。開発期間2〜4週間、拡張サポート（3ヶ月）付き。データ統合、API連携、カスタムダッシュボード機能などを含む包括的なソリューションを提供します。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: futuristic_tech_visualization
+mood: dynamic_professional
+color_scheme:
+  - deep_purple
+  - electric_blue
+  - neon_accents
+elements:
+  - multiple_connected_screens
+  - data_flow_visualization
+  - holographic_interface
+  - network_connections
+  - glass_morphism_effects
+description: "A futuristic visualization of multiple AI tools working together, showing connected screens with data flows, holographic interfaces, and network connections with glass morphism effects on dark background"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス3】
+========================================
+商品/サービス名: AIツール開発 - プレミアムプラン
+カテゴリ: ソフトウェア開発
+商品価格（JPY）: 500000
+商品の説明: 企業向け高度AI統合システムの開発。大規模データ処理、複雑な業務フロー自動化、既存システムとの完全統合を実現。開発期間1〜3ヶ月、フルサポート（6ヶ月）付き。エンタープライズレベルのセキュリティと拡張性を提供します。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: enterprise_tech_premium
+mood: sophisticated_powerful
+color_scheme:
+  - platinum_silver
+  - deep_purple
+  - gold_accents
+elements:
+  - enterprise_server_room
+  - ai_brain_visualization
+  - multiple_system_integration
+  - security_shields
+  - premium_glass_effects
+description: "Premium enterprise AI system visualization with server infrastructure, AI brain at center, multiple system integrations, security elements, and luxurious platinum and gold accents on sophisticated dark background"
+aspect_ratio: "16:9"
+quality: ultra_high_resolution
+```
+
+【サービス4】
+========================================
+商品/サービス名: 業務自動化支援 - 初期診断パッケージ
+カテゴリ: ビジネスコンサルティング
+商品価格（JPY）: 30000
+商品の説明: 2時間の詳細ヒアリングで現状の業務フローを分析し、AI活用による自動化可能な領域を特定。ROIを考慮した改善提案レポートを作成します。コスト削減と生産性向上の具体的な道筋を提示します。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: business_analysis_illustration
+mood: analytical_professional
+color_scheme:
+  - business_blue
+  - mint_green
+  - white_space
+elements:
+  - flowchart_diagrams
+  - magnifying_glass_analysis
+  - business_graphs
+  - checkmark_improvements
+  - clean_minimal_design
+description: "Professional business analysis illustration showing workflow diagrams being analyzed with magnifying glass, improvement graphs, checkmarks for optimized processes, clean minimal design with blue and mint green accents"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス5】
+========================================
+商品/サービス名: 業務自動化支援 - 月額サポートプラン
+カテゴリ: ビジネスコンサルティング
+商品価格（JPY）: 50000
+商品の説明: 定期的な業務分析と継続的な改善提案を提供する月額プラン。AIツールの実装サポート、効果測定、最適化提案を含みます。専任コンサルタントが継続的にサポートし、業務効率を最大化します。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: continuous_support_visualization
+mood: reliable_progressive
+color_scheme:
+  - gradient_purple_blue
+  - success_green
+  - trust_navy
+elements:
+  - circular_improvement_cycle
+  - support_team_icons
+  - growth_chart_ascending
+  - connected_gear_systems
+  - calendar_monthly_markers
+description: "Visualization of continuous business support showing circular improvement cycle, support team presence, ascending growth charts, connected automation gears, with monthly progress indicators in purple-blue gradient"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス6】
+========================================
+商品/サービス名: AI活用ノウハウ提供 - オンライン教材
+カテゴリ: 教育・研修
+商品価格（JPY）: 9800
+商品の説明: ChatGPT、Claude、Geminiの効果的な使い分け、プロンプトエンジニアリングの基礎と応用を学べる実践的オンライン教材。動画とテキストで体系的に学習でき、すぐに業務に活用できるスキルが身につきます。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: e_learning_platform
+mood: engaging_educational
+color_scheme:
+  - learning_orange
+  - knowledge_blue
+  - creative_purple
+elements:
+  - online_video_player
+  - digital_textbooks
+  - progress_bars
+  - ai_assistant_characters
+  - interactive_elements
+description: "E-learning platform interface showing video lessons, digital textbooks, progress tracking, friendly AI assistant characters, and interactive learning elements with orange, blue, and purple color scheme"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス7】
+========================================
+商品/サービス名: AI活用ノウハウ提供 - 個別レッスン
+カテゴリ: 教育・研修
+商品価格（JPY）: 15000
+商品の説明: 1対1のオンラインレッスン（1時間）で、お客様のレベルとニーズに合わせたカスタマイズ指導を提供。実際の業務課題を題材に、AI活用の具体的な方法を実践的に学べます。質問し放題で理解度に合わせたペースで進行します。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: one_on_one_coaching
+mood: personalized_professional
+color_scheme:
+  - warm_purple
+  - friendly_blue
+  - accent_gold
+elements:
+  - video_call_interface
+  - shared_screen_demonstration
+  - personalized_notes
+  - real_time_interaction
+  - professional_instructor
+description: "One-on-one online coaching session visualization with video call interface, screen sharing for demonstrations, personalized learning notes, real-time interaction elements, warm and professional atmosphere"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス8】
+========================================
+商品/サービス名: AI活用ノウハウ提供 - 企業研修
+カテゴリ: 教育・研修
+商品価格（JPY）: 200000
+商品の説明: チーム全体のAIリテラシー向上を目的とした包括的研修プログラム。基礎から応用まで段階的に学習し、組織全体でAI活用を推進。カスタマイズカリキュラム、実践ワークショップ、フォローアップサポート付き。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: corporate_training_scene
+mood: collaborative_innovative
+color_scheme:
+  - corporate_blue
+  - innovation_purple
+  - team_green
+elements:
+  - conference_room_setting
+  - multiple_participants
+  - presentation_screen
+  - collaborative_workshop
+  - digital_transformation_icons
+description: "Corporate training scene with modern conference room, diverse team members engaged in AI workshop, large presentation screen showing AI concepts, collaborative activities, digital transformation elements"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス9】
+========================================
+商品/サービス名: スポット開発
+カテゴリ: ソフトウェア開発
+商品価格（JPY）: 30000
+商品の説明: 単発でのAIツール開発やカスタマイズサービス。小規模な自動化ツール、既存ツールのカスタマイズ、特定タスクの自動化など、ピンポイントのニーズに対応。迅速な開発と導入で即効性のある改善を実現します。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: quick_solution_illustration
+mood: efficient_dynamic
+color_scheme:
+  - action_orange
+  - speed_blue
+  - success_green
+elements:
+  - lightning_bolt_speed
+  - puzzle_piece_fitting
+  - quick_deployment_arrow
+  - focused_target
+  - compact_tool_icon
+description: "Dynamic illustration of quick spot development showing lightning-fast deployment, puzzle piece perfectly fitting, targeted solution arrow, compact but powerful tool visualization with orange and blue energy"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス10】
+========================================
+商品/サービス名: 緊急対応サポート
+カテゴリ: テクニカルサポート
+商品価格（JPY）: 15000
+商品の説明: 24時間以内の優先対応を保証する緊急サポートサービス。システム障害、緊急の修正対応、重要な締切に向けたサポートなど、迅速な対応が必要な場面で専門チームが即座に対応します。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: emergency_support_visual
+mood: urgent_reliable
+color_scheme:
+  - alert_red
+  - safety_blue
+  - resolution_green
+elements:
+  - 24_hour_clock
+  - support_hotline_icon
+  - rapid_response_team
+  - priority_badge
+  - shield_protection
+description: "Emergency support visualization with 24-hour clock prominently displayed, rapid response team ready, priority service badge, protective shield element, transitioning from alert red to resolution green"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス11】
+========================================
+商品/サービス名: スタータープラン（月額）
+カテゴリ: サブスクリプションサービス
+商品価格（JPY）: 9800
+商品の説明: 個人・小規模事業者向け月額プラン。AIツール利用ガイド、月1回のオンライン相談（30分）、メールサポート、基本的な自動化テンプレートを提供。AI活用の第一歩を手軽に始められるエントリープランです。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: starter_package_design
+mood: welcoming_accessible
+color_scheme:
+  - friendly_blue
+  - fresh_green
+  - light_gradient
+elements:
+  - startup_rocket
+  - beginner_friendly_icons
+  - monthly_calendar
+  - email_support_symbol
+  - template_library
+description: "Welcoming starter package visualization with launching rocket, beginner-friendly interface elements, monthly support calendar, email assistance icons, template library access, light and approachable design"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+【サービス12】
+========================================
+商品/サービス名: プロフェッショナルプラン（月額）
+カテゴリ: サブスクリプションサービス
+商品価格（JPY）: 49800
+商品の説明: 成長企業・中規模事業者向け月額プラン。週1回のオンライン相談（60分）、カスタム自動化ツール開発（月1件）、優先サポート対応、業務分析レポート（月次）を含む充実のサポート体制。人気No.1プランです。
+
+画像生成AIプロンプト（YAML形式）:
+```yaml
+style: professional_premium_service
+mood: confident_growth_oriented
+color_scheme:
+  - royal_purple
+  - professional_blue
+  - gold_star_accent
+elements:
+  - number_one_badge
+  - weekly_consultation_calendar
+  - custom_development_tools
+  - priority_lane_symbol
+  - growth_analytics_dashboard
+description: "Professional premium service visualization with #1 popularity badge, weekly consultation markers, custom tool development workspace, priority service lane, comprehensive analytics dashboard, purple and gold premium feel"
+aspect_ratio: "16:9"
+quality: high_resolution
+```
+
+================================================================================
+使用上の注意:
+- 各サービスの価格は最低価格を記載しています（「〜」は省略）
+- カテゴリはGoogle Business Profileの標準カテゴリに合わせて調整が必要な場合があります
+- 画像生成時はYAMLプロンプトをそのままコピーして使用してください
+- 説明文は160文字以内に収まるよう調整済みです
+================================================================================

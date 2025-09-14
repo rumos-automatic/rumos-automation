@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vercelとメールサーバーの併用について</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .diagram {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dns-record {
+            background-color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .dns-record:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .record-type {
+            background-color: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .record-type.mx {
+            background-color: #e74c3c;
+        }
+
+        .record-type.cname {
+            background-color: #2ecc71;
+        }
+
+        .record-type.txt {
+            background-color: #f39c12;
+        }
+
+        .arrow {
+            font-size: 24px;
+            margin: 0 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .server-box {
+            background-color: #ecf0f1;
+            border: 2px solid #95a5a6;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .server-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .server-box h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .flow-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .step {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            width: 50px;
+            height: 2px;
+            background-color: #3498db;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .alert {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+
+        .config-example {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background-color: #f1c40f;
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #2c3e50;
+        }
+
+        .tab-container {
+            margin: 20px 0;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #ecf0f1;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 0 5px 5px 5px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .visual-dns {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .domain-box {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .dns-server {
+            background-color: #9b59b6;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .service-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .service-box.web {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .service-box.mail {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .connection-line {
+            height: 2px;
+            background: linear-gradient(to right, #3498db 50%, transparent 50%);
+            background-size: 10px 2px;
+            animation: dash 1s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                background-position: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Vercelとメールサーバーの併用について</h1>
+        
+        <div class="alert">
+            <strong>答え: はい、問題なく併用できます！</strong><br>
+            WebサイトとメールはDNSの異なるレコードを使うため、互いに干渉しません。
+        </div>
+
+        <h2>📚 DNSの基本的な仕組み</h2>
+        
+        <div class="visual-dns">
+            <div class="domain-box">
+                rumos-automation.com
+            </div>
+            
+            <div class="dns-server">
+                <h3>DNSサーバー</h3>
+                <p>「交通整理係」</p>
+                <div class="service-box web">
+                    Webアクセス → Vercel
+                </div>
+                <div class="service-box mail">
+                    メール → お名前メール
+                </div>
+            </div>
+            
+            <div>
+                <div class="server-box">
+                    <h3>Vercel</h3>
+                    <p>Webサイト</p>
+                </div>
+                <div class="server-box">
+                    <h3>お名前.com</h3>
+                    <p>メールサーバー</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>🔧 DNSレコードの種類と役割</h2>
+        
+        <div class="diagram">
+            <div class="dns-record">
+                <span class="record-type">A</span>
+                <span>rumos-automation.com</span>
+                <span class="arrow">→</span>
+                <span><strong>76.76.21.21</strong> (Vercelのサーバー)</span>
+            </div>
+            
+            <div class="dns-record">
+                <span class="record-type cname">CNAME</span>
+                <span>www.rumos-automation.com</span>
+                <span class="arrow">→</span>
+                <span><strong>cname.vercel-dns.com</strong></span>
+            </div>
+            
+            <div class="dns-record">
+                <span class="record-type mx">MX</span>
+                <span>rumos-automation.com</span>
+                <span class="arrow">→</span>
+                <span><strong>mail.onamae-server.com</strong> (メールサーバー)</span>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>ポイント:</strong> Aレコード/CNAMEレコードはWebサイト用、MXレコードはメール用。それぞれ独立して動作します。
+        </div>
+
+        <h2>🚀 設定方法（2つの選択肢）</h2>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="showTab(0)">方法1: お名前.comのDNS</button>
+                <button class="tab-button" onclick="showTab(1)">方法2: VercelのDNS（推奨）</button>
+            </div>
+            
+            <div class="tab-content active">
+                <h3>方法1: お名前.comのDNSで管理</h3>
+                <p>お名前.comの管理画面ですべて設定する方法</p>
+                
+                <div class="config-example">
+                    # DNSレコード設定<br>
+                    A @ 76.76.21.21<br>
+                    A www 76.76.21.21<br>
+                    MX @ 10 mail.onamae-server.com<br>
+                    TXT @ "v=spf1 include:spf.onamae-server.com ~all"
+                </div>
+                
+                <ol>
+                    <li>お名前.com管理画面にログイン</li>
+                    <li>「DNS」→「DNSレコード設定」</li>
+                    <li>上記のレコードを追加</li>
+                    <li>保存して反映を待つ（最大48時間）</li>
+                </ol>
+            </div>
+            
+            <div class="tab-content">
+                <h3>方法2: VercelのDNSで管理（推奨）</h3>
+                <p>ネームサーバーをVercelに変更し、Vercel側で設定する方法</p>
+                
+                <div class="config-example">
+                    # お名前.comでネームサーバー変更<br>
+                    ns1.vercel-dns.com<br>
+                    ns2.vercel-dns.com
+                </div>
+                
+                <ol>
+                    <li>お名前.comでネームサーバーをVercelに変更</li>
+                    <li>Vercelダッシュボードで「Domains」→「Add」</li>
+                    <li>VercelでMXレコードを追加：
+                        <div class="config-example">
+                            MX @ 10 mail.onamae-server.com
+                        </div>
+                    </li>
+                    <li>必要に応じてSPFレコードも追加</li>
+                </ol>
+                
+                <div class="alert">
+                    <strong>メリット:</strong> Vercelの高速DNSを利用でき、管理も一元化できます。
+                </div>
+            </div>
+        </div>
+
+        <h2>✅ 動作確認の流れ</h2>
+        
+        <div class="flow-container">
+            <div class="step">1</div>
+            <div class="step">2</div>
+            <div class="step">3</div>
+        </div>
+        
+        <ol>
+            <li><strong>Webサイトの確認</strong>
+                <ul>
+                    <li>https://rumos-automation.com にアクセス</li>
+                    <li>Vercelのサイトが表示されればOK</li>
+                </ul>
+            </li>
+            <li><strong>メールの受信確認</strong>
+                <ul>
+                    <li>info@rumos-automation.com に テストメール送信</li>
+                    <li>お名前メールで受信できればOK</li>
+                </ul>
+            </li>
+            <li><strong>メールの送信確認</strong>
+                <ul>
+                    <li>お名前メールからテストメール送信</li>
+                    <li>正常に送信できればOK</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h2>💡 まとめ</h2>
+        
+        <div class="diagram">
+            <h3>アクセスの流れ</h3>
+            <p><span class="highlight">https://rumos-automation.com</span> → DNS（Aレコード） → <strong>Vercel</strong></p>
+            <p><span class="highlight">info@rumos-automation.com</span> → DNS（MXレコード） → <strong>お名前メール</strong></p>
+        </div>
+
+        <div class="alert">
+            <strong>重要:</strong> DNSの設定変更後、完全に反映されるまで最大48時間かかることがあります。<br>
+            通常は数時間で反映されますが、気長に待ちましょう。
+        </div>
+    </div>
+
+    <script>
+        function showTab(index) {
+            const buttons = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            buttons.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            
+            contents.forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+        }
+    </script>
+</body>
+</html>

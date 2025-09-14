@@ -1,0 +1,88 @@
+ 🚨 多言語切り替え問題の現状説明
+
+  問題の概要
+
+  Next.js 15.4.1 + next-intl
+  を使用した日本語/英語の多言語対応を実装したが、言語切り替えボタンをク
+  リックしても実際のコンテンツが英語に変わらない。
+
+  現在の実装構造
+
+  1. ファイル構造
+
+  app/
+  ├── [locale]/           # 動的ルーティング
+  │   ├── page.tsx       # ホームページ
+  │   ├── layout.tsx     # レイアウト
+  │   └── その他のページ
+  ├── i18n.ts            # i18n設定
+  └── layout.tsx         # ルートレイアウト
+
+  messages/
+  ├── ja.json            # 日本語翻訳
+  └── en.json            # 英語翻訳
+
+  middleware.ts          # ルーティングミドルウェア
+
+  2. 主要コンポーネント
+
+  LanguageSwitcher.tsx
+  const handleChange = (newLocale: Locale) => {
+    const segments = pathname.split('/')
+    segments[1] = newLocale
+    const newPath = segments.join('/')
+    router.push(newPath)  // URL変更
+  }
+
+  app/[locale]/page.tsx
+  const t = useTranslations('home')
+  // ...
+  <h1>{t('hero.title')}</h1>  // 翻訳キー使用
+
+  3. 設定ファイル
+
+  middleware.ts
+  export default createMiddleware({
+    locales: ['ja', 'en'],
+    defaultLocale: 'ja',
+    localePrefix: 'as-needed'
+  })
+
+  next.config.js
+  const withNextIntl = createNextIntlPlugin('./app/i18n.ts')
+
+  症状の詳細
+
+  1. URL は変わる: /ja/ → /en/ への切り替えは成功
+  2. ヘッダーは切り替わる:
+  HeaderIntlコンポーネントの表示は英語になる（可能性）
+  3. メインコンテンツは日本語のまま: ページ本体の翻訳が適用されない
+
+  考えられる原因
+
+  1. サーバーサイドレンダリング問題:
+  クライアントサイドでのルーティング変更がSSRと同期していない
+  2. キャッシュ問題: Next.jsのキャッシュが古い言語データを保持
+  3. ミドルウェア設定: localePrefix:
+  'as-needed'が原因で言語検出が正しく動作していない
+  4. 動的インポート問題: messages/en.jsonが正しくロードされていない
+
+  試した対策
+
+  - ✅ useTranslationsフック実装
+  - ✅ LanguageSwitcherのパス変更ロジック修正
+  - ✅ HeaderをHeaderIntlに置き換え
+  - ✅ ビルドエラーの修正
+
+  技術スタック
+
+  - Next.js 15.4.1（App Router）
+  - next-intl 4.3.8
+  - TypeScript
+  - Vercel デプロイ
+
+  必要な解決策
+
+  ページ全体のコンテンツが選択した言語（日本語/英語）に切り替わるように
+  する必要があります。URLは変わるがコンテンツが変わらない問題を解決した
+  いです。
